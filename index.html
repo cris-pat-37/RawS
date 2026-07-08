@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAW STRENGTH CALISTHENICS — Bodyweight. Beyond limits.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@200;400;600;700&family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js"></script>
+<style>
+:root{
+  --bg:#0A0A0A;
+  --bg-2:#141414;
+  --bg-3:#1C1C1C;
+  --bg-4:#242424;
+  --ink:#F5F5F0;
+  --ink-dim:rgba(245,245,240,0.65);
+  --ink-faint:rgba(245,245,240,0.32);
+  --ink-ghost:rgba(245,245,240,0.12);
+  --accent:#FF5A1F;
+  --accent-dim:rgba(255,90,31,0.18);
+  --silver:#B8B8C0;
+  --silver-dim:rgba(184,184,192,0.55);
+  --line:rgba(184,184,192,0.16);
+  --line-strong:rgba(184,184,192,0.42);
+  --ease-quiet:cubic-bezier(.22,1,.36,1);
+  --ease-precise:cubic-bezier(.4,0,.2,1);
+  --ease-emphasis:cubic-bezier(.16,1,.3,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:400;
+  font-size:16px;
+  line-height:1.5;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  cursor:none;
+}
+img{display:block;max-width:100%;height:auto;filter:grayscale(1) contrast(1.18) brightness(0.92)}
+a{color:inherit;text-decoration:none;cursor:none}
+button{font-family:inherit;cursor:none;border:none;background:none;color:inherit}
+::selection{background:var(--accent);color:#000}
+
+.noise{
+  position:fixed;inset:0;pointer-events:none;z-index:9998;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  mix-blend-mode:overlay;opacity:0.4;
+}
+
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:9999;background:transparent}
+.progress-bar{height:100%;width:0%;background:var(--accent);transform-origin:left center;transition:width 0.1s linear}
+
+.cursor{
+  position:fixed;top:0;left:0;width:8px;height:8px;border-radius:50%;
+  background:var(--ink);pointer-events:none;z-index:99999;
+  transform:translate(-50%,-50%);
+  transition:width .25s var(--ease-precise),height .25s var(--ease-precise),background .25s var(--ease-precise),opacity .25s;
+  mix-blend-mode:difference;
+}
+.cursor.is-hover{width:36px;height:36px;background:var(--accent);opacity:0.9}
+.cursor-ring{
+  position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--silver-dim);
+  border-radius:50%;pointer-events:none;z-index:99998;
+  transform:translate(-50%,-50%);
+  transition:transform .35s var(--ease-quiet),opacity .25s,border-color .25s;
+  opacity:0.6;
+}
+@media (hover:none),(pointer:coarse){
+  body{cursor:auto}
+  a,button{cursor:pointer}
+  .cursor,.cursor-ring{display:none}
+}
+
+.h-display{font-family:'Archivo Black',sans-serif;font-weight:900;letter-spacing:-0.04em;line-height:0.86;text-transform:uppercase}
+.h-section{font-family:'Archivo Black',sans-serif;font-weight:900;letter-spacing:-0.035em;line-height:0.88;text-transform:uppercase}
+
+/* GORILLA MARK */
+.gorilla{display:inline-block;width:1em;height:1em;fill:currentColor;vertical-align:-0.1em}
+.gorilla-lg{width:54px;height:54px}
+
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  padding:0 1.5rem;height:64px;gap:2rem;
+  background:rgba(10,10,10,0.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav-brand{
+  font-family:'Archivo Black',sans-serif;font-size:1.05rem;letter-spacing:-0.02em;
+  display:flex;align-items:center;gap:0.55rem;
+}
+.nav-brand .gorilla{font-size:1.4rem;color:var(--accent)}
+.nav-brand .slash{color:var(--accent)}
+.nav-brand .num{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.05em;font-weight:400}
+.nav-links{display:flex;gap:2rem;justify-self:center;font-family:'Oswald',sans-serif;font-weight:600;font-size:0.82rem;letter-spacing:0.12em;text-transform:uppercase}
+.nav-links a{position:relative;padding:0.4rem 0;color:var(--ink-dim);transition:color .3s var(--ease-precise)}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-quiet)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.55rem 1.1rem;border:1px solid var(--accent);color:var(--accent);
+  transition:background .3s var(--ease-precise),color .3s var(--ease-precise);
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-cta:hover{background:var(--accent);color:#000}
+.nav-cta .arr{transition:transform .3s var(--ease-precise)}
+.nav-cta:hover .arr{transform:translateX(3px)}
+.nav-status{display:flex;align-items:center;gap:0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--silver-dim);letter-spacing:0.08em}
+.nav-status .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s var(--ease-quiet) infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.hero{
+  position:relative;min-height:100vh;padding:88px 1.5rem 0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;border-bottom:1px solid var(--line);
+}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0.34;filter:grayscale(1) contrast(1.5) brightness(0.45);
+  animation:kenburns 22s ease-in-out infinite alternate;
+}
+@keyframes kenburns{0%{transform:scale(1.05) translate(-1%,-1%)}100%{transform:scale(1.18) translate(1.5%,1.5%)}}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 40%,transparent 0%,rgba(10,10,10,0.7) 70%,var(--bg) 100%);
+}
+.hero-top{
+  position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;gap:2rem;
+  padding-top:1.5rem;align-items:start;
+}
+.hero-meta-left{display:flex;flex-direction:column;gap:0.35rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.1em;text-transform:uppercase}
+.hero-meta-left .accent{color:var(--accent)}
+.hero-mark{
+  width:54px;height:54px;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.hero-mark::before{content:'';position:absolute;inset:-6px;border:1px dashed var(--silver-dim);border-radius:50%;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-meta-right{display:flex;flex-direction:column;gap:0.35rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver);letter-spacing:0.1em;text-transform:uppercase;text-align:right;align-items:flex-end}
+.hero-meta-right .live{display:inline-flex;align-items:center;gap:0.4rem;color:var(--accent)}
+.hero-meta-right .live .dot{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 2s infinite}
+
+.hero-center{
+  position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:3rem 0 2rem;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--accent);
+  letter-spacing:0.18em;text-transform:uppercase;margin-bottom:1.2rem;
+}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--accent)}
+.hero-title{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(4rem,14vw,13rem);
+  line-height:0.82;letter-spacing:-0.045em;text-transform:uppercase;color:var(--ink);
+}
+.hero-title .line{display:block;position:relative}
+.hero-title .line-2{padding-left:0.5em;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.hero-title .accent-mark{color:var(--accent);-webkit-text-stroke:0}
+.hero-sub{
+  margin-top:2rem;max-width:540px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:1.15rem;line-height:1.4;
+  color:var(--ink-dim);
+}
+.hero-sub .em{color:var(--ink);font-weight:600;border-bottom:1px solid var(--accent);padding-bottom:1px}
+.hero-actions{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.7rem;
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.95rem 1.6rem;background:var(--accent);color:#000;
+  transition:transform .3s var(--ease-precise),box-shadow .3s var(--ease-precise);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,90,31,0.35)}
+.btn-primary .arr{transition:transform .3s var(--ease-precise)}
+.btn-primary:hover .arr{transform:translateX(4px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:0.85rem;letter-spacing:0.14em;text-transform:uppercase;
+  padding:0.9rem 1.4rem;border:1px solid var(--line-strong);color:var(--ink);
+  transition:border-color .3s var(--ease-precise),color .3s var(--ease-precise);
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+.hero-strip{
+  position:relative;z-index:2;
+  margin:0 -1.5rem;padding:1.5rem 1.5rem 1.5rem;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,transparent,rgba(0,0,0,0.4));
+}
+.hero-strip-head{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-bottom:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;
+  color:var(--silver);letter-spacing:0.1em;text-transform:uppercase;
+}
+.hero-strip-head .title{color:var(--ink);font-weight:600}
+.hero-strip-track{
+  display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-bottom:0.5rem;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;
+}
+.hero-strip-track::-webkit-scrollbar{height:4px}
+.hero-strip-track::-webkit-scrollbar-track{background:var(--bg-2)}
+.hero-strip-track::-webkit-scrollbar-thumb{background:var(--silver-dim)}
+.coach-mini{flex:0 0 160px;scroll-snap-align:start;display:flex;flex-direction:column;gap:0.5rem}
+.coach-mini-img{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative;border:1px solid var(--line)}
+.coach-mini-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease-quiet),filter .6s var(--ease-quiet)}
+.coach-mini:hover .coach-mini-img img{transform:scale(1.05);filter:grayscale(0.6) contrast(1.1) brightness(1)}
+.coach-mini-img::after{
+  content:attr(data-num);position:absolute;top:6px;left:6px;
+  font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--accent);letter-spacing:0.08em;
+}
+.coach-mini-name{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;text-transform:uppercase;line-height:1}
+.coach-mini-spec{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase}
+
+.ticker{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--bg-2);padding:0.85rem 0;overflow:hidden;position:relative;
+}
+.ticker-track{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:tick 60s linear infinite;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:0.95rem;letter-spacing:0.08em;text-transform:uppercase;
+}
+.ticker-track span{display:inline-flex;align-items:center;gap:0.7rem;color:var(--ink-dim)}
+.ticker-track span .star{color:var(--accent);font-size:1.1rem}
+.ticker-track span .num{color:var(--ink);font-family:'IBM Plex Mono',monospace;font-weight:600}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.section{padding:7rem 1.5rem;position:relative;border-bottom:1px solid var(--line)}
+.section-head{
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:end;
+  margin-bottom:4rem;max-width:1600px;margin-left:auto;margin-right:auto;
+}
+.section-head-left{display:flex;flex-direction:column;gap:1.2rem}
+.section-num{
+  font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--accent);
+  letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:0.8rem;
+}
+.section-num::before{content:'';width:40px;height:1px;background:var(--accent)}
+.section-title{font-size:clamp(2.5rem,6.5vw,6rem)}
+.section-title .stroke{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.section-title .accent{color:var(--accent)}
+.section-meta{
+  font-family:'IBM Plex Mono',monospace;font-size:0.72rem;color:var(--silver-dim);
+  letter-spacing:0.1em;text-transform:uppercase;text-align:right;line-height:1.7;
+}
+.section-meta .key{color:var(--ink)}
+.section-meta .div{color:var(--accent);margin:0 0.4rem}
+
+.ethos{padding:8rem 1.5rem;border-bottom:1px solid var(--line);position:relative}
+.ethos-wrap{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:5rem;align-items:start}
+.ethos-left{position:sticky;top:80px}
+.ethos-left .section-num{margin-bottom:1.5rem}
+.ethos-left h2{font-size:clamp(2.2rem,5vw,4.5rem);margin-bottom:2rem}
+.ethos-left .quote{
+  font-family:'Oswald',sans-serif;font-weight:200;font-style:italic;font-size:1.4rem;line-height:1.4;
+  color:var(--silver);padding-left:1.2rem;border-left:2px solid var(--accent);margin-top:2rem;
+}
+.ethos-left .quote-attr{margin-top:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase}
+.ethos-list{display:flex;flex-direction:column}
+.ethos-item{
+  display:grid;grid-template-columns:auto 1fr;gap:2rem;
+  padding:2.4rem 0;border-bottom:1px solid var(--line);
+}
+.ethos-item:first-child{padding-top:0}
+.ethos-item:last-child{border-bottom:none}
+.ethos-item-num{font-family:'Archivo Black',sans-serif;font-size:2.4rem;line-height:1;color:var(--accent);letter-spacing:-0.02em}
+.ethos-item-body h3{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:1.7rem;line-height:1.1;
+  letter-spacing:-0.01em;text-transform:uppercase;margin-bottom:0.8rem;color:var(--ink);
+}
+.ethos-item-body p{
+  font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:1.1rem;line-height:1.45;
+  color:var(--ink-dim);max-width:580px;
+}
+.ethos-item-body p .em{color:var(--ink);font-weight:600}
+
+.curriculum{padding:8rem 1.5rem;border-bottom:1px solid var(--line)}
+.curr-wrap{max-width:1600px;margin:0 auto}
+.curr-item{
+  display:grid;grid-template-columns:0.9fr 1.1fr;gap:3rem;
+  padding:4rem 0;border-top:1px solid var(--line);align-items:start;
+}
+.curr-item:first-of-type{border-top:1px solid var(--line-strong)}
+.curr-item:last-of-type{border-bottom:1px solid var(--line-strong)}
+.curr-img{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.curr-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-quiet)}
+.curr-item:hover .curr-img img{transform:scale(1.04)}
+.curr-img::before{
+  content:attr(data-num);position:absolute;top:1rem;left:1rem;z-index:2;
+  font-family:'Archivo Black',sans-serif;font-size:3rem;color:var(--accent);line-height:1;mix-blend-mode:difference;
+}
+.curr-img::after{
+  content:attr(data-tag);position:absolute;bottom:1rem;right:1rem;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--ink);
+  letter-spacing:0.12em;text-transform:uppercase;background:rgba(0,0,0,0.7);padding:0.3rem 0.6rem;
+}
+.curr-body{display:flex;flex-direction:column;gap:1.4rem;padding-top:0.5rem}
+.curr-body-head{display:flex;justify-content:space-between;align-items:flex-start;gap:2rem}
+.curr-title{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(2.5rem,5vw,4.5rem);
+  line-height:0.9;letter-spacing:-0.035em;text-transform:uppercase;
+}
+.curr-title .sub{display:block;font-family:'Oswald',sans-serif;font-weight:400;font-size:0.32em;letter-spacing:0.06em;color:var(--silver);margin-top:0.6em;text-transform:uppercase}
+.curr-price{text-align:right;font-family:'IBM Plex Mono',monospace}
+.curr-price .label{font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.12em;text-transform:uppercase;display:block;margin-bottom:0.3rem}
+.curr-price .val{font-family:'Archivo Black',sans-serif;font-size:1.7rem;color:var(--ink);letter-spacing:-0.02em}
+.curr-price .unit{font-size:0.65rem;color:var(--silver);letter-spacing:0.1em;display:block;margin-top:0.2rem}
+.curr-desc{
+  font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:1.15rem;line-height:1.45;
+  color:var(--ink-dim);max-width:580px;
+}
+.curr-desc .em{color:var(--ink);font-weight:600}
+.curr-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.2rem 0;
+}
+.curr-stat{padding:0 1.2rem;border-left:1px solid var(--line)}
+.curr-stat:first-child{border-left:none;padding-left:0}
+.curr-stat .k{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.curr-stat .v{font-family:'Oswald',sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:0.02em;text-transform:uppercase;line-height:1.1}
+.curr-stat .v .accent{color:var(--accent)}
+.curr-intensity{display:flex;align-items:center;gap:0.6rem}
+.curr-intensity .bar{display:flex;gap:3px}
+.curr-intensity .bar i{width:8px;height:14px;background:var(--bg-4);display:block}
+.curr-intensity .bar i.on{background:var(--accent)}
+.curr-exercises{display:flex;flex-wrap:wrap;gap:0.5rem}
+.curr-exercises .tag{
+  font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--silver);
+  letter-spacing:0.08em;text-transform:uppercase;padding:0.35rem 0.7rem;border:1px solid var(--line);
+}
+.curr-exercises .tag.hot{color:var(--accent);border-color:var(--accent-dim)}
+.curr-footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.curr-cta{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--accent);display:inline-flex;align-items:center;gap:0.6rem;
+  border-bottom:1px solid var(--accent);padding-bottom:0.3rem;transition:gap .3s var(--ease-precise);
+}
+.curr-cta:hover{gap:1rem}
+.curr-for{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase}
+.curr-for .em{color:var(--ink)}
+
+.coaches{padding:8rem 1.5rem;border-bottom:1px solid var(--line);background:var(--bg-2);position:relative}
+.coaches::before{
+  content:'COACHES';position:absolute;top:5%;right:-2%;
+  font-family:'Archivo Black',sans-serif;font-size:18vw;color:var(--ink-ghost);
+  letter-spacing:-0.04em;line-height:0.8;z-index:0;pointer-events:none;
+  writing-mode:vertical-rl;transform:rotate(180deg);
+}
+.coaches-wrap{max-width:1600px;margin:0 auto;position:relative;z-index:1}
+.coaches-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.coach-card{
+  border:1px solid var(--line);background:var(--bg);
+  display:flex;flex-direction:column;overflow:hidden;
+  transition:border-color .4s var(--ease-precise),transform .4s var(--ease-quiet);
+}
+.coach-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.coach-card-img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.coach-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-quiet),filter .4s var(--ease-precise)}
+.coach-card:hover .coach-card-img img{transform:scale(1.04);filter:grayscale(0.7) contrast(1.15) brightness(1.02)}
+.coach-card-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,10,10,0.85) 100%)}
+.coach-card-img .num{
+  position:absolute;top:0.8rem;left:0.8rem;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.1em;
+}
+.coach-card-img .badge{
+  position:absolute;top:0.8rem;right:0.8rem;z-index:2;
+  font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--ink);
+  letter-spacing:0.1em;text-transform:uppercase;background:var(--accent);padding:0.25rem 0.5rem;
+}
+.coach-card-img .name-overlay{position:absolute;bottom:0.8rem;left:0.8rem;right:0.8rem;z-index:2}
+.coach-card-img .name-overlay h3{
+  font-family:'Archivo Black',sans-serif;font-size:1.6rem;line-height:0.95;
+  letter-spacing:-0.02em;text-transform:uppercase;color:var(--ink);
+}
+.coach-card-img .name-overlay .role{
+  font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--accent);
+  letter-spacing:0.12em;text-transform:uppercase;margin-top:0.4rem;
+}
+.coach-card-body{padding:1.2rem;display:flex;flex-direction:column;gap:1rem}
+.coach-certs{display:flex;flex-wrap:wrap;gap:0.4rem}
+.coach-certs .cert{
+  font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--silver);
+  letter-spacing:0.08em;text-transform:uppercase;padding:0.25rem 0.5rem;border:1px solid var(--line);
+}
+.coach-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0.8rem 0;
+}
+.coach-stat .k{font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.25rem}
+.coach-stat .v{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.95rem;color:var(--ink);letter-spacing:0.02em}
+.coach-stat .v .accent{color:var(--accent)}
+.coach-quote{
+  font-family:'Barlow Condensed',sans-serif;font-weight:500;font-style:italic;font-size:1rem;line-height:1.35;
+  color:var(--ink-dim);padding-left:0.8rem;border-left:2px solid var(--accent);
+}
+.coach-lifts{display:flex;justify-content:space-between;gap:0.5rem;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase}
+.coach-lifts .lift .v{color:var(--ink);font-weight:600;display:block;font-size:0.78rem;margin-top:0.15rem}
+
+.stories{padding:8rem 1.5rem;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.stories-wrap{max-width:1600px;margin:0 auto}
+.stories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.story-card{background:var(--bg-2);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .4s var(--ease-precise)}
+.story-card:hover{border-color:var(--silver-dim)}
+.story-imgs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg);position:relative}
+.story-imgs .img{aspect-ratio:1/1;overflow:hidden;position:relative}
+.story-imgs .img img{width:100%;height:100%;object-fit:cover}
+.story-imgs .label{
+  position:absolute;top:0.5rem;left:0.5rem;
+  font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--ink);
+  letter-spacing:0.1em;text-transform:uppercase;background:rgba(0,0,0,0.7);padding:0.2rem 0.4rem;
+}
+.story-imgs .label.right{left:auto;right:0.5rem}
+.story-imgs .duration{
+  position:absolute;bottom:0.5rem;left:50%;transform:translateX(-50%);
+  font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--accent);
+  letter-spacing:0.12em;text-transform:uppercase;background:#000;padding:0.25rem 0.6rem;border:1px solid var(--accent);
+}
+.story-body{padding:1.4rem;display:flex;flex-direction:column;gap:1.1rem;flex:1}
+.story-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.story-name{
+  font-family:'Archivo Black',sans-serif;font-size:1.5rem;line-height:1;
+  letter-spacing:-0.02em;text-transform:uppercase;
+}
+.story-name .age{font-family:'Oswald',sans-serif;font-weight:400;color:var(--silver);font-size:0.65em;margin-left:0.4em}
+.story-program{
+  font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--accent);
+  letter-spacing:0.1em;text-transform:uppercase;text-align:right;line-height:1.4;
+}
+.story-program .em{color:var(--ink);display:block}
+.story-metrics{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0.8rem 0;
+}
+.story-metric .k{font-family:'IBM Plex Mono',monospace;font-size:0.55rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:0.3rem}
+.story-metric .v{font-family:'Archivo Black',sans-serif;font-size:1rem;color:var(--ink);letter-spacing:-0.01em;line-height:1}
+.story-metric .v .accent{color:var(--accent)}
+.story-metric .v .unit{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--silver);font-weight:400}
+.story-quote{
+  font-family:'Barlow Condensed',sans-serif;font-weight:500;font-style:italic;font-size:1.05rem;line-height:1.4;
+  color:var(--ink-dim);
+}
+.story-quote::before{content:'"';color:var(--accent);font-style:normal;font-weight:700;margin-right:0.2em}
+.story-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:0.5rem}
+.story-coach{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase}
+.story-coach .em{color:var(--ink)}
+.story-link{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.7rem;color:var(--accent);letter-spacing:0.12em;text-transform:uppercase;border-bottom:1px solid var(--accent);padding-bottom:0.2rem}
+
+.schedule{padding:8rem 1.5rem;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.sched-wrap{max-width:1600px;margin:0 auto}
+.sched-table{border:1px solid var(--line);background:var(--bg);overflow:hidden}
+.sched-head{display:grid;grid-template-columns:90px repeat(7,1fr);border-bottom:1px solid var(--line-strong)}
+.sched-head .cell{
+  padding:1rem 0.8rem;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.78rem;
+  letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);
+  border-left:1px solid var(--line);display:flex;flex-direction:column;gap:0.15rem;
+}
+.sched-head .cell:first-child{border-left:none}
+.sched-head .cell .date{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);font-weight:400;letter-spacing:0.08em}
+.sched-head .cell.today{color:var(--accent)}
+.sched-head .cell.today .date{color:var(--accent)}
+.sched-row{display:grid;grid-template-columns:90px repeat(7,1fr);border-bottom:1px solid var(--line)}
+.sched-row:last-child{border-bottom:none}
+.sched-row .time{
+  padding:0.8rem;font-family:'IBM Plex Mono',monospace;font-size:0.72rem;
+  color:var(--silver);letter-spacing:0.06em;
+  display:flex;flex-direction:column;justify-content:center;
+  border-right:1px solid var(--line);background:var(--bg-2);
+}
+.sched-row .time .ampm{font-size:0.6rem;color:var(--silver-dim);margin-top:0.2rem}
+.sched-cell{
+  padding:0.6rem 0.7rem;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:0.25rem;min-height:78px;
+  transition:background .3s var(--ease-precise);
+}
+.sched-cell:hover{background:var(--bg-3)}
+.sched-cell .class{font-family:'Oswald',sans-serif;font-weight:700;font-size:0.78rem;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);line-height:1.1}
+.sched-cell .meta{font-family:'IBM Plex Mono',monospace;font-size:0.58rem;color:var(--silver-dim);letter-spacing:0.06em;text-transform:uppercase}
+.sched-cell.hot{background:rgba(255,90,31,0.06)}
+.sched-cell.hot .class{color:var(--accent)}
+.sched-cell.empty{color:var(--ink-faint)}
+.sched-cell.empty::before{content:'—';font-family:'IBM Plex Mono',monospace;color:var(--ink-faint)}
+.sched-legend{
+  display:flex;gap:2rem;flex-wrap:wrap;margin-top:1.5rem;
+  font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver-dim);
+  letter-spacing:0.08em;text-transform:uppercase;
+}
+.sched-legend .item{display:flex;align-items:center;gap:0.5rem}
+.sched-legend .swatch{width:14px;height:14px;border:1px solid var(--line)}
+.sched-legend .swatch.hot{background:rgba(255,90,31,0.15);border-color:var(--accent)}
+
+.booking{padding:0;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.booking-wrap{background:var(--accent);color:#000;padding:7rem 1.5rem;position:relative}
+.booking-wrap::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.35'/></svg>");
+  mix-blend-mode:multiply;opacity:0.5;pointer-events:none;
+}
+.booking-inner{max-width:1400px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.3fr 1fr;gap:4rem;align-items:start}
+.booking-left .num{
+  font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:#000;
+  letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;gap:0.8rem;margin-bottom:1.5rem;opacity:0.7;
+}
+.booking-left .num::before{content:'';width:40px;height:1px;background:#000}
+.booking-title{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(3rem,8vw,7.5rem);
+  line-height:0.85;letter-spacing:-0.045em;text-transform:uppercase;color:#000;margin-bottom:1.5rem;
+}
+.booking-title .stroke{color:transparent;-webkit-text-stroke:2px #000}
+.booking-sub{
+  font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:1.25rem;line-height:1.4;
+  color:rgba(0,0,0,0.78);max-width:520px;margin-bottom:2.5rem;
+}
+.booking-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  border-top:1px solid rgba(0,0,0,0.25);padding-top:1.5rem;
+}
+.booking-step .k{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:rgba(0,0,0,0.6);letter-spacing:0.1em;text-transform:uppercase;display:block;margin-bottom:0.4rem}
+.booking-step .v{font-family:'Oswald',sans-serif;font-weight:700;font-size:1rem;color:#000;letter-spacing:0.02em;text-transform:uppercase;line-height:1.2}
+.booking-right{background:#000;color:var(--ink);padding:2rem;border:1px solid #000}
+.booking-right h3{font-family:'Archivo Black',sans-serif;font-size:1.5rem;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:0.4rem}
+.booking-right .sub{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--silver);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.booking-form{display:flex;flex-direction:column;gap:1rem}
+.form-row{display:flex;flex-direction:column;gap:0.4rem}
+.form-row label{font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.1em;text-transform:uppercase}
+.form-row input,.form-row select{
+  background:transparent;border:none;border-bottom:1px solid var(--line-strong);
+  padding:0.5rem 0;font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:1rem;
+  color:var(--ink);outline:none;transition:border-color .3s;
+}
+.form-row input:focus,.form-row select:focus{border-color:var(--accent)}
+.form-row select{cursor:none}
+.form-row select option{background:#000}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.booking-submit{
+  margin-top:1rem;background:var(--accent);color:#000;
+  padding:1rem 1.4rem;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.9rem;
+  letter-spacing:0.14em;text-transform:uppercase;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .3s,color .3s;
+}
+.booking-submit:hover{background:var(--ink);color:#000}
+.booking-foot{margin-top:1.5rem;display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase}
+
+.footer{padding:5rem 1.5rem 2rem;background:var(--bg);position:relative}
+.footer-wrap{max-width:1600px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid var(--line)}
+.footer-brand .mark{font-family:'Archivo Black',sans-serif;font-size:1.8rem;letter-spacing:-0.03em;line-height:0.9;margin-bottom:1rem;display:flex;align-items:center;gap:0.5rem}
+.footer-brand .mark .gorilla{color:var(--accent);font-size:1.6rem}
+.footer-brand .mark .slash{color:var(--accent)}
+.footer-brand .desc{font-family:'Barlow Condensed',sans-serif;font-weight:400;font-size:1rem;color:var(--ink-dim);line-height:1.4;max-width:340px;margin-bottom:1.5rem}
+.footer-newsletter{display:flex;flex-direction:column;gap:0.5rem}
+.footer-newsletter label{font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--silver);letter-spacing:0.1em;text-transform:uppercase}
+.footer-newsletter-input{display:flex;border:1px solid var(--line-strong)}
+.footer-newsletter-input input{flex:1;background:transparent;border:none;padding:0.7rem 0.9rem;font-family:'Barlow Condensed',sans-serif;font-size:0.95rem;color:var(--ink);outline:none}
+.footer-newsletter-input button{background:var(--accent);color:#000;padding:0 1rem;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:0.14em;text-transform:uppercase;transition:background .3s}
+.footer-newsletter-input button:hover{background:var(--ink)}
+.footer-col h4{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;color:var(--silver-dim);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-col li{font-family:'Barlow Condensed',sans-serif;font-weight:500;font-size:1rem;color:var(--ink-dim);line-height:1.3}
+.footer-col li .k{font-family:'IBM Plex Mono',monospace;font-size:0.6rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:0.1rem}
+.footer-col li .em{color:var(--ink)}
+.footer-col a{transition:color .3s}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-family:'IBM Plex Mono',monospace;font-size:0.65rem;color:var(--silver-dim);letter-spacing:0.08em;text-transform:uppercase}
+.footer-bottom .links{display:flex;gap:1.5rem}
+.footer-bottom a:hover{color:var(--accent)}
+.footer-mark-big{
+  font-family:'Archivo Black',sans-serif;font-size:clamp(4rem,15vw,14rem);
+  line-height:0.85;letter-spacing:-0.05em;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1px var(--line-strong);
+  margin:3rem 0 1rem;text-align:center;display:flex;align-items:center;justify-content:center;gap:1rem;
+}
+.footer-mark-big .gorilla{color:var(--ink-ghost);fill:var(--ink-ghost);-webkit-text-stroke:0;font-size:0.8em}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease-quiet),transform 1s var(--ease-quiet)}
+.reveal.is-in{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+@media (max-width:1100px){
+  .coaches-grid{grid-template-columns:repeat(2,1fr)}
+  .stories-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
+  .ethos-wrap{grid-template-columns:1fr;gap:3rem}
+  .ethos-left{position:static}
+  .booking-inner{grid-template-columns:1fr;gap:3rem}
+  .curr-item{grid-template-columns:1fr;gap:2rem}
+}
+@media (max-width:760px){
+  .nav-links{display:none}
+  .nav{grid-template-columns:1fr auto;height:56px;padding:0 1rem}
+  .nav-status{display:none}
+  .hero{padding:72px 1rem 0}
+  .hero-top{grid-template-columns:1fr 1fr}
+  .hero-mark{display:none}
+  .hero-meta-right{text-align:right}
+  .hero-title{font-size:clamp(3rem,15vw,6.5rem)}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .section{padding:5rem 1rem}
+  .ethos{padding:5rem 1rem}
+  .curriculum{padding:5rem 1rem}
+  .coaches{padding:5rem 1rem}
+  .stories{padding:5rem 1rem}
+  .schedule{padding:5rem 1rem}
+  .booking-wrap{padding:5rem 1rem}
+  .section-head{grid-template-columns:1fr;gap:1rem;margin-bottom:2.5rem}
+  .section-meta{text-align:left}
+  .coaches-grid{grid-template-columns:1fr}
+  .stories-grid{grid-template-columns:1fr}
+  .curr-stats{grid-template-columns:repeat(2,1fr);gap:0.8rem 0}
+  .curr-stat{border-left:none;padding:0}
+  .curr-stat:nth-child(odd){border-right:1px solid var(--line);padding-right:0.8rem}
+  .curr-stat:nth-child(even){padding-left:0.8rem}
+  .sched-head,.sched-row{grid-template-columns:70px repeat(7,1fr)}
+  .sched-head .cell,.sched-cell{padding:0.4rem 0.3rem;font-size:0.62rem;min-height:60px}
+  .sched-cell .class{font-size:0.62rem}
+  .sched-cell .meta{font-size:0.5rem}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .booking-steps{grid-template-columns:1fr;gap:1rem}
+  .form-grid-2{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}
+  .hero-bg img{animation:none}
+  .ticker-track{animation:none}
+  .hero-mark::before{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- GORILLA SVG SPRITE -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gorilla" viewBox="0 0 100 100">
+    <!-- Head + shoulders silhouette -->
+    <path d="M50 8 C 28 8, 14 22, 14 42 C 6 46, 2 60, 6 74 C 8 84, 16 92, 28 94 L 32 86 L 40 95 L 50 91 L 60 95 L 68 86 L 72 94 C 84 92, 92 84, 94 74 C 98 60, 94 46, 86 42 C 86 22, 72 8, 50 8 Z"/>
+    <!-- Brow ridge -->
+    <ellipse cx="50" cy="38" rx="24" ry="6" fill="#0A0A0A" opacity="0.55"/>
+    <!-- Eyes -->
+    <circle cx="41" cy="42" r="2.8" fill="#0A0A0A"/>
+    <circle cx="59" cy="42" r="2.8" fill="#0A0A0A"/>
+    <!-- Muzzle -->
+    <path d="M42 55 Q 50 62, 58 55 L 58 70 Q 50 76, 42 70 Z" fill="#0A0A0A" opacity="0.35"/>
+    <!-- Nostrils -->
+    <ellipse cx="46" cy="58" rx="1.6" ry="2.2" fill="#0A0A0A"/>
+    <ellipse cx="54" cy="58" rx="1.6" ry="2.2" fill="#0A0A0A"/>
+    <!-- Mouth -->
+    <path d="M40 68 Q 50 74, 60 68" stroke="#0A0A0A" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="noise"></div>
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-brand">
+    <svg class="gorilla"><use href="#gorilla"/></svg>
+    <span>RAW STRENGTH</span><span class="slash">/</span><span class="num">CALISTHENICS</span>
+  </a>
+  <ul class="nav-links">
+    <a href="#ethos" data-hover>ETHOS</a>
+    <a href="#curriculum" data-hover>PROGRAMS</a>
+    <a href="#coaches" data-hover>COACHES</a>
+    <a href="#stories" data-hover>STORIES</a>
+    <a href="#schedule" data-hover>SCHEDULE</a>
+    <a href="#visit" data-hover>VISIT</a>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1.2rem">
+    <div class="nav-status"><span class="dot"></span>OPEN NOW · 8 ON FLOOR</div>
+    <a href="#booking" class="nav-cta" data-hover>BOOK TRIAL <span class="arr">→</span></a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://picsum.photos/seed/raw-strength-pull-up-bar-grind/1920/1080" alt="">
+  </div>
+
+  <div class="hero-top">
+    <div class="hero-meta-left">
+      <span><span class="accent">●</span> EST. CALISTHENICS CULT</span>
+      <span>RAW STRENGTH · BODYWEIGHT ONLY</span>
+      <span> Indoors · Open Floor</span>
+      <span>VOL.01 / NO.027</span>
+    </div>
+    <div class="hero-mark">
+      <svg class="gorilla gorilla-lg"><use href="#gorilla"/></svg>
+    </div>
+    <div class="hero-meta-right">
+      <span class="live"><span class="dot"></span>8 ATHLETES TRAINING NOW</span>
+      <span>@rawstrength_calisthenics</span>
+      <span>2,743 FOLLOWERS · 1 FOLLOWING</span>
+      <span>06 COACHES ON ROSTER</span>
+    </div>
+  </div>
+
+  <div class="hero-center">
+    <div class="hero-tag">A CALISTHENICS CULT · NOT A GLOBE-GYM</div>
+    <h1 class="hero-title">
+      <span class="line">RAW</span>
+      <span class="line line-2">STRENGTH<span class="accent-mark">.</span></span>
+    </h1>
+    <p class="hero-sub">
+      Your body is the only barbell you need. <span class="em">No machines. No mirrors. No excuses.</span> Just the bar, the floor, the wall, and the work. We coach calisthenics the way it was meant to be — slow, technical, brutal, and earned rep by rep.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary" data-hover>BOOK A TRIAL CLASS <span class="arr">→</span></a>
+      <a href="#curriculum" class="btn-ghost" data-hover>SEE THE PROGRAMS</a>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="hero-strip-head">
+      <span class="title">▸ THE FLOOR — COACHING ROSTER</span>
+      <span>06 COACHES SHOWN · SCROLL →</span>
+    </div>
+    <div class="hero-strip-track">
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="01"><img src="https://picsum.photos/seed/coach-rahul-varma-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">RAHUL VARMA</div>
+        <div class="coach-mini-spec">HEAD COACH · 12Y · FOUNDATION</div>
+      </a>
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="02"><img src="https://picsum.photos/seed/coach-anika-rao-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">ANIKA RAO</div>
+        <div class="coach-mini-spec">SKILL · WSWCF · HANDSTAND</div>
+      </a>
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="03"><img src="https://picsum.photos/seed/coach-kai-mendes-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">KAI MENDES</div>
+        <div class="coach-mini-spec">STATIC · FRONT LEVER · PLANCHE</div>
+      </a>
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="04"><img src="https://picsum.photos/seed/coach-dev-patel-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">DEV PATEL</div>
+        <div class="coach-mini-spec">PULL FOUNDATIONS · 8Y</div>
+      </a>
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="05"><img src="https://picsum.photos/seed/coach-lena-okafor-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">LENA OKAFOR</div>
+        <div class="coach-mini-spec">METCON · CIRCUIT · 7Y</div>
+      </a>
+      <a class="coach-mini" data-hover href="#coaches">
+        <div class="coach-mini-img" data-num="06"><img src="https://picsum.photos/seed/coach-arjun-singh-portrait/400/520" alt=""></div>
+        <div class="coach-mini-name">ARJUN SINGH</div>
+        <div class="coach-mini-spec">MOBILITY · FRC · 6Y</div>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span><span class="star">✦</span> 2,743 INSTAGRAM FAMILY</span>
+    <span><span class="star">✦</span> @rawstrength_calisthenics</span>
+    <span><span class="star">✦</span> 06 PRO COACHES ON ROSTER</span>
+    <span><span class="star">✦</span> 12-WEEK PULL-UP PROGRESSION</span>
+    <span><span class="star">✦</span> WSWCF CERTIFIED</span>
+    <span><span class="star">✦</span> OPEN FLOOR · BODYWEIGHT ONLY</span>
+    <span><span class="star">✦</span> 4,800 SQ.FT TRAINING SPACE</span>
+    <span><span class="star">✦</span> 14 PULL-UP STATIONS · 8 PARALLETTES</span>
+    <span><span class="star">✦</span> RING · BAR · WALL · FLOOR</span>
+    <span><span class="star">✦</span> 2,743 INSTAGRAM FAMILY</span>
+    <span><span class="star">✦</span> @rawstrength_calisthenics</span>
+    <span><span class="star">✦</span> 06 PRO COACHES ON ROSTER</span>
+    <span><span class="star">✦</span> 12-WEEK PULL-UP PROGRESSION</span>
+    <span><span class="star">✦</span> WSWCF CERTIFIED</span>
+    <span><span class="star">✦</span> OPEN FLOOR · BODYWEIGHT ONLY</span>
+    <span><span class="star">✦</span> 4,800 SQ.FT TRAINING SPACE</span>
+    <span><span class="star">✦</span> 14 PULL-UP STATIONS · 8 PARALLETTES</span>
+    <span><span class="star">✦</span> RING · BAR · WALL · FLOOR</span>
+  </div>
+</div>
+
+<!-- ETHOS -->
+<section class="ethos" id="ethos">
+  <div class="ethos-wrap">
+    <div class="ethos-left reveal">
+      <div class="section-num">01 / ETHOS</div>
+      <h2 class="h-section">WHY<br><span class="accent">WE</span><br>TRAIN.</h2>
+      <p class="quote">
+        "The bar doesn't lie. Gravity doesn't negotiate. The floor meets everyone the same way. That's the kindest thing calisthenics will ever tell you."
+      </p>
+      <div class="quote-attr">— RAHUL VARMA · HEAD COACH, FOUNDER</div>
+    </div>
+    <div class="ethos-list">
+      <div class="ethos-item reveal">
+        <div class="ethos-item-num">01</div>
+        <div class="ethos-item-body">
+          <h3>YOUR BODY IS THE ONLY MACHINE YOU NEED.</h3>
+          <p>We don't add plates. We subtract leverage. <span class="em">A pull-up becomes a one-arm pull-up. A push-up becomes a planche push-up.</span> Progression in calisthenics is geometry, not weight — and geometry is infinitely scalable. Show up, do the work, and the bar teaches you who you are.</p>
+        </div>
+      </div>
+      <div class="ethos-item reveal">
+        <div class="ethos-item-num">02</div>
+        <div class="ethos-item-body">
+          <h3>SKILL IS STRENGTH. STRENGTH IS SKILL.</h3>
+          <p>A muscle-up is not a bigger pull-up. A handstand is not a stronger push-up. They are <span class="em">new motor patterns</span> — learned through hundreds of small, ugly, patient reps. We coach the pattern. We don't cheer the rep. The rep either exists or it doesn't. Our job is to make it exist.</p>
+        </div>
+      </div>
+      <div class="ethos-item reveal">
+        <div class="ethos-item-num">03</div>
+        <div class="ethos-item-body">
+          <h3>THE BAR SEES EVERYONE THE SAME.</h3>
+          <p>Gravity does not care about your follower count. The pull-up bar is the most honest object in your life. <span class="em">You either get your chin over or you don't.</span> We built a floor where that honesty is the only currency — and a roster of 2,743 people who chose it over the easy gym next door.</p>
+        </div>
+      </div>
+      <div class="ethos-item reveal">
+        <div class="ethos-item-num">04</div>
+        <div class="ethos-item-body">
+          <h3>RAW. NOT REFINED. NOT FILTERED.</h3>
+          <p>No mirrors. No machines. No shoes if you don't want them. <span class="em">Just the bar, the wall, the rings, and you.</span> We train raw because raw is what transfers — to the street, to the sport, to the life you live outside these walls. Polish is for show. Raw is for keeps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum" id="curriculum">
+  <div class="curr-wrap">
+    <div class="section-head reveal">
+      <div class="section-head-left">
+        <div class="section-num">02 / CURRICULUM</div>
+        <h2 class="section-title h-section">FOUR ROADS.<br><span class="stroke">ONE</span> <span class="accent">BAR.</span></h2>
+      </div>
+      <div class="section-meta">
+        <div><span class="key">PROGRAMS</span> <span class="div">/</span> 04 ACTIVE</div>
+        <div><span class="key">DURATION</span> <span class="div">/</span> 8 — 16 WEEKS</div>
+        <div><span class="key">FORMAT</span> <span class="div">/</span> SEMI-PRIVATE · 4:1</div>
+        <div><span class="key">COACH-LED</span> <span class="div">/</span> EVERY SESSION</div>
+      </div>
+    </div>
+
+    <!-- PROGRAM 01 — MASS -->
+    <div class="curr-item reveal">
+      <div class="curr-img" data-num="01" data-tag="HYPERTROPHY">
+        <img src="https://picsum.photos/seed/program-mass-pull-up-bar-muscle/600/750" alt="">
+      </div>
+      <div class="curr-body">
+        <div class="curr-body-head">
+          <h3 class="curr-title">MASS<span class="sub">BODYWEIGHT HYPERTROPHY</span></h3>
+          <div class="curr-price">
+            <span class="label">12-WEEK BLOCK</span>
+            <span class="val">₹18,000</span>
+            <span class="unit">≈ ₹1,500 / WEEK</span>
+          </div>
+        </div>
+        <p class="curr-desc">
+          A periodized <span class="em">12-week bodyweight hypertrophy block</span> built on pull-ups, dips, push-up variations, ring rows, and pistol progressions. Three mesocycles — volume accumulation, intensity, realization. You will add muscle without touching a weight. You will also learn why most people train pull-ups wrong for years.
+        </p>
+        <div class="curr-stats">
+          <div class="curr-stat"><span class="k">DURATION</span><span class="v">12 WEEKS</span></div>
+          <div class="curr-stat"><span class="k">FREQUENCY</span><span class="v">4 — 5× / WEEK</span></div>
+          <div class="curr-stat"><span class="k">INTENSITY</span><span class="v"><span class="curr-intensity"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <span class="accent">85%</span></span></span></div>
+          <div class="curr-stat"><span class="k">RATIO</span><span class="v">4 : 1</span></div>
+        </div>
+        <div class="curr-exercises">
+          <span class="tag hot">PULL-UP</span>
+          <span class="tag hot">DIP</span>
+          <span class="tag hot">RING PUSH-UP</span>
+          <span class="tag">PISTOL SQUAT</span>
+          <span class="tag">RING ROW</span>
+          <span class="tag">AUSSIE PULL</span>
+          <span class="tag">BULGARIAN SPLIT</span>
+          <span class="tag">CORE ACCESSORIES</span>
+        </div>
+        <div class="curr-footer">
+          <a href="#booking" class="curr-cta" data-hover>ENROLL IN MASS <span>→</span></a>
+          <span class="curr-for">FOR <span class="em">INTERMEDIATE</span> · 5+ CLEAN PULL-UPS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAM 02 — BURN -->
+    <div class="curr-item reveal">
+      <div class="curr-img" data-num="02" data-tag="METCON">
+        <img src="https://picsum.photos/seed/program-burn-bodyweight-circuit/600/750" alt="">
+      </div>
+      <div class="curr-body">
+        <div class="curr-body-head">
+          <h3 class="curr-title">BURN<span class="sub">CALISTHENICS FAT LOSS</span></h3>
+          <div class="curr-price">
+            <span class="label">8-WEEK BLOCK</span>
+            <span class="val">₹14,000</span>
+            <span class="unit">≈ ₹1,750 / WEEK</span>
+          </div>
+        </div>
+        <p class="curr-desc">
+          Eight weeks of <span class="em">bodyweight metcon circuits</span> paired with mandatory nutrition coaching and weekly InBody tracking. Not a boot camp. A structured cut — EMOMs, AMRAPs, interval ladders on the bar, parallettes, and floor. Designed to strip fat at the fastest rate your body will sustain without rebound.
+        </p>
+        <div class="curr-stats">
+          <div class="curr-stat"><span class="k">DURATION</span><span class="v">8 WEEKS</span></div>
+          <div class="curr-stat"><span class="k">FREQUENCY</span><span class="v">5× / WEEK</span></div>
+          <div class="curr-stat"><span class="k">INTENSITY</span><span class="v"><span class="curr-intensity"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span> <span class="accent">100%</span></span></span></div>
+          <div class="curr-stat"><span class="k">RATIO</span><span class="v">6 : 1</span></div>
+        </div>
+        <div class="curr-exercises">
+          <span class="tag hot">EMOM CIRCUITS</span>
+          <span class="tag hot">PULL-UP LADDER</span>
+          <span class="tag">PUSH-UP INTERVALS</span>
+          <span class="tag">SQUAT BURNOUT</span>
+          <span class="tag">BURPEE CHAIN</span>
+          <span class="tag">MOUNTAIN CLIMBER</span>
+          <span class="tag">CORE FINISHER</span>
+          <span class="tag">+ NUTRITION COACHING</span>
+        </div>
+        <div class="curr-footer">
+          <a href="#booking" class="curr-cta" data-hover>ENROLL IN BURN <span>→</span></a>
+          <span class="curr-for">FOR <span class="em">ALL LEVELS</span> · NUTRITION COACHING INCLUDED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAM 03 — BASE -->
+    <div class="curr-item reveal">
+      <div class="curr-img" data-num="03" data-tag="FOUNDATION">
+        <img src="https://picsum.photos/seed/program-base-pull-up-progression/600/750" alt="">
+      </div>
+      <div class="curr-body">
+        <div class="curr-body-head">
+          <h3 class="curr-title">BASE<span class="sub">CALISTHENICS FOUNDATIONS</span></h3>
+          <div class="curr-price">
+            <span class="label">16-WEEK BLOCK</span>
+            <span class="val">₹22,000</span>
+            <span class="unit">≈ ₹1,375 / WEEK</span>
+          </div>
+        </div>
+        <p class="curr-desc">
+          Our onboarding protocol. <span class="em">Sixteen weeks to build the calisthenics athlete from zero.</span> Pull-up progression (band → negative → full), push-up pattern, squat pattern, hollow body, dead hang, scapular work. The prerequisite for MASS, BURN, or SKILL if you cannot yet do 3 clean pull-ups and 10 clean push-ups.
+        </p>
+        <div class="curr-stats">
+          <div class="curr-stat"><span class="k">DURATION</span><span class="v">16 WEEKS</span></div>
+          <div class="curr-stat"><span class="k">FREQUENCY</span><span class="v">3× / WEEK</span></div>
+          <div class="curr-stat"><span class="k">INTENSITY</span><span class="v"><span class="curr-intensity"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span> <span class="accent">65%</span></span></span></div>
+          <div class="curr-stat"><span class="k">RATIO</span><span class="v">4 : 1</span></div>
+        </div>
+        <div class="curr-exercises">
+          <span class="tag hot">PULL-UP PROGRESSION</span>
+          <span class="tag hot">PUSH-UP PATTERN</span>
+          <span class="tag">DEAD HANG</span>
+          <span class="tag">HOLLOW BODY</span>
+          <span class="tag">SCAPULAR CONTROL</span>
+          <span class="tag">SQUAT PATTERN</span>
+          <span class="tag">ANTI-ROTATION CORE</span>
+          <span class="tag">WRIST PREP</span>
+        </div>
+        <div class="curr-footer">
+          <a href="#booking" class="curr-cta" data-hover>ENROLL IN BASE <span>→</span></a>
+          <span class="curr-for">FOR <span class="em">BEGINNERS</span> · 0 — 3 PULL-UPS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRAM 04 — SKILL -->
+    <div class="curr-item reveal">
+      <div class="curr-img" data-num="04" data-tag="SKILL LAB">
+        <img src="https://picsum.photos/seed/program-skill-handstand-wall/600/750" alt="">
+      </div>
+      <div class="curr-body">
+        <div class="curr-body-head">
+          <h3 class="curr-title">SKILL<span class="sub">STATICS &amp; SKILL LAB</span></h3>
+          <div class="curr-price">
+            <span class="label">12-WEEK BLOCK</span>
+            <span class="val">₹24,000</span>
+            <span class="unit">≈ ₹2,000 / WEEK</span>
+          </div>
+        </div>
+        <p class="curr-desc">
+          For the athlete who has graduated from reps into <span class="em">static holds and skill work</span> — handstand, muscle-up, front lever, back lever, planche progression. Twelve weeks of drill-based coaching, low volume, high specificity. Most sessions are under 45 minutes. They will feel like the longest 45 minutes of your life.
+        </p>
+        <div class="curr-stats">
+          <div class="curr-stat"><span class="k">DURATION</span><span class="v">12 WEEKS</span></div>
+          <div class="curr-stat"><span class="k">FREQUENCY</span><span class="v">3 — 4× / WEEK</span></div>
+          <div class="curr-stat"><span class="k">INTENSITY</span><span class="v"><span class="curr-intensity"><span class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span> <span class="accent">80%</span></span></span></div>
+          <div class="curr-stat"><span class="k">RATIO</span><span class="v">3 : 1</span></div>
+        </div>
+        <div class="curr-exercises">
+          <span class="tag hot">HANDSTAND</span>
+          <span class="tag hot">MUSCLE-UP</span>
+          <span class="tag hot">FRONT LEVER</span>
+          <span class="tag">BACK LEVER</span>
+          <span class="tag">PLANCHE PROG</span>
+          <span class="tag">HUMAN FLAG</span>
+          <span class="tag">DRILL BLOCKS</span>
+          <span class="tag">VIDEO REVIEW</span>
+        </div>
+        <div class="curr-footer">
+          <a href="#booking" class="curr-cta" data-hover>ENROLL IN SKILL <span>→</span></a>
+          <span class="curr-for">FOR <span class="em">ADVANCED</span> · 10+ PULL-UPS · 15+ DIPS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section class="coaches" id="coaches">
+  <div class="coaches-wrap">
+    <div class="section-head reveal">
+      <div class="section-head-left">
+        <div class="section-num">03 / THE FLOOR</div>
+        <h2 class="section-title h-section">06 COACHES.<br>ONE <span class="accent">STANDARD.</span></h2>
+      </div>
+      <div class="section-meta">
+        <div><span class="key">FULL ROSTER</span> <span class="div">/</span> 06 PROS</div>
+        <div><span class="key">AVG EXPERIENCE</span> <span class="div">/</span> 8.8 YEARS</div>
+        <div><span class="key">CERTIFICATIONS</span> <span class="div">/</span> WSWCF · FRC · NASM</div>
+        <div><span class="key">SHOWN BELOW</span> <span class="div">/</span> ALL 06</div>
+      </div>
+    </div>
+
+    <div class="coaches-grid">
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">01</span>
+          <span class="badge">FOUNDER</span>
+          <img src="https://picsum.photos/seed/coach-rahul-varma-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>RAHUL VARMA</h3>
+            <div class="role">HEAD COACH · FOUNDATION</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">WSWCF-L3</span>
+            <span class="cert">NASM-CPT</span>
+            <span class="cert">FRC-CMS</span>
+            <span class="cert">PRECISION-NUT-L1</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">12</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">280+</span></div>
+            <div class="coach-stat"><span class="k">PULL-UP MAX</span><span class="v">32</span></div>
+          </div>
+          <p class="coach-quote">The first pull-up is the hardest thing you'll ever do. The thousandth is the most important. Most people quit between the two.</p>
+          <div class="coach-lifts">
+            <span class="lift">1ARM PULL <span class="v">3L / 2R</span></span>
+            <span class="lift">MUSCLE-UP <span class="v">18</span></span>
+            <span class="lift">FRONT LEVER <span class="v">12S</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">02</span>
+          <img src="https://picsum.photos/seed/coach-anika-rao-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>ANIKA RAO</h3>
+            <div class="role">SKILL COACH · HANDSTAND</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">WSWCF-L2</span>
+            <span class="cert">GMB-L2</span>
+            <span class="cert">FRCms</span>
+            <span class="cert">YOGA-500RYT</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">9</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">190+</span></div>
+            <div class="coach-stat"><span class="k">HS HOLD</span><span class="v">120S</span></div>
+          </div>
+          <p class="coach-quote">A handstand is not a strength skill. It is a patience skill. The strength comes free. The patience you have to earn.</p>
+          <div class="coach-lifts">
+            <span class="lift">1ARM HS <span class="v">18S</span></span>
+            <span class="lift">HS PUSH <span class="v">8</span></span>
+            <span class="lift">MUSCLE-UP <span class="v">12</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">03</span>
+          <img src="https://picsum.photos/seed/coach-kai-mendes-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>KAI MENDES</h3>
+            <div class="role">STATICS · LEVER &amp; PLANCHE</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">WSWCF-L3</span>
+            <span class="cert">CALI-MOVE-L3</span>
+            <span class="cert">FRC-CMS</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">11</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">140+</span></div>
+            <div class="coach-stat"><span class="k">FL HOLD</span><span class="v">22S</span></div>
+          </div>
+          <p class="coach-quote">Statics are the most honest discipline in calisthenics. There is no momentum to hide behind. The hold either exists or it doesn't.</p>
+          <div class="coach-lifts">
+            <span class="lift">FRONT LEVER <span class="v">22S</span></span>
+            <span class="lift">PLANCHE <span class="v">8S</span></span>
+            <span class="lift">MUSCLE-UP <span class="v">22</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">04</span>
+          <img src="https://picsum.photos/seed/coach-dev-patel-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>DEV PATEL</h3>
+            <div class="role">PULL FOUNDATIONS</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">WSWCF-L1</span>
+            <span class="cert">NASM-CPT</span>
+            <span class="cert">PRECISION-NUT-L1</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">8</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">220+</span></div>
+            <div class="coach-stat"><span class="k">PULL-UP MAX</span><span class="v">28</span></div>
+          </div>
+          <p class="coach-quote">I coach the first pull-up. That's my whole job. Most people never get one. The ones who do never look back.</p>
+          <div class="coach-lifts">
+            <span class="lift">PULL-UP <span class="v">28</span></span>
+            <span class="lift">MUSCLE-UP <span class="v">15</span></span>
+            <span class="lift">1ARM PULL <span class="v">1L / 1R</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">05</span>
+          <img src="https://picsum.photos/seed/coach-lena-okafor-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>LENA OKAFOR</h3>
+            <div class="role">METCON · CIRCUIT</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">NASM-CPT</span>
+            <span class="cert">ACE-GFI</span>
+            <span class="cert">CROSSFIT-L2</span>
+            <span class="cert">PN-L1</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">7</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">240+</span></div>
+            <div class="coach-stat"><span class="k">PULL-UP MAX</span><span class="v">22</span></div>
+          </div>
+          <p class="coach-quote">Conditioning is character revealed under fatigue. Everyone looks clean on rep one. Show me rep forty.</p>
+          <div class="coach-lifts">
+            <span class="lift">PULL-UP <span class="v">22</span></span>
+            <span class="lift">PUSH-UP <span class="v">85</span></span>
+            <span class="lift">5K <span class="v">22:14</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="coach-card reveal">
+        <div class="coach-card-img">
+          <span class="num">06</span>
+          <img src="https://picsum.photos/seed/coach-arjun-singh-full-portrait/500/625" alt="">
+          <div class="name-overlay">
+            <h3>ARJUN SINGH</h3>
+            <div class="role">MOBILITY &amp; RECOVERY</div>
+          </div>
+        </div>
+        <div class="coach-card-body">
+          <div class="coach-certs">
+            <span class="cert">FRC-CMS</span>
+            <span class="cert">FRCms</span>
+            <span class="cert">DNS-A</span>
+            <span class="cert">ART-SP</span>
+          </div>
+          <div class="coach-stats">
+            <div class="coach-stat"><span class="k">EXPERIENCE</span><span class="v"><span class="accent">6</span>Y</span></div>
+            <div class="coach-stat"><span class="k">ATHLETES</span><span class="v">160+</span></div>
+            <div class="coach-stat"><span class="k">HS HOLD</span><span class="v">60S</span></div>
+          </div>
+          <p class="coach-quote">Range you cannot control is range you do not own. Mobility without strength is decoration. We don't decorate.</p>
+          <div class="coach-lifts">
+            <span class="lift">PISTOL <span class="v">BW+24</span></span>
+            <span class="lift">HS HOLD <span class="v">60S</span></span>
+            <span class="lift">FRONT SPLIT <span class="v">✓</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div style="margin-top:3rem;display:flex;justify-content:center;gap:1rem;flex-wrap:wrap">
+      <a href="https://instagram.com/rawstrength_calisthenics" class="btn-ghost" data-hover>FOLLOW @rawstrength_calisthenics →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="stories">
+  <div class="stories-wrap">
+    <div class="section-head reveal">
+      <div class="section-head-left">
+        <div class="section-num">04 / TRANSFORMATIONS</div>
+        <h2 class="section-title h-section">DOCUMENTED.<br>NOT <span class="stroke">PERFORMED.</span></h2>
+      </div>
+      <div class="section-meta">
+        <div><span class="key">CASE STUDIES</span> <span class="div">/</span> 240+ ON FILE</div>
+        <div><span class="key">SHOWN BELOW</span> <span class="div">/</span> 03 FEATURED</div>
+        <div><span class="key">VERIFIED</span> <span class="div">/</span> VIDEO + INBODY</div>
+        <div><span class="key">CONSENT</span> <span class="div">/</span> ON FILE</div>
+      </div>
+    </div>
+
+    <div class="stories-grid">
+      <article class="story-card reveal">
+        <div class="story-imgs">
+          <div class="img"><img src="https://picsum.photos/seed/member-aditya-before-pull-up/400/400" alt=""><span class="label">BEFORE · WK 0</span></div>
+          <div class="img"><img src="https://picsum.photos/seed/member-aditya-after-pull-up/400/400" alt=""><span class="label right">AFTER · WK 16</span></div>
+          <div class="duration">16 WEEKS · BASE → MASS</div>
+        </div>
+        <div class="story-body">
+          <div class="story-head">
+            <div class="story-name">ADITYA K.<span class="age">29</span></div>
+            <div class="story-program">BASE → MASS<span class="em">RAHUL VARMA</span></div>
+          </div>
+          <div class="story-metrics">
+            <div class="story-metric"><span class="k">PULL-UPS</span><span class="v"><span class="accent">0 → 20</span></span></div>
+            <div class="story-metric"><span class="k">BODY FAT</span><span class="v">22→11<span class="unit"> %</span></span></div>
+            <div class="story-metric"><span class="k">MUSCLE-UP</span><span class="v">0 → 5<span class="unit"> REPS</span></span></div>
+          </div>
+          <p class="story-quote">I walked in unable to do a single pull-up. Sixteen weeks later I did twenty clean. I cried on the floor after rep twenty. The coaches pretended not to notice. That's why I stay.</p>
+          <div class="story-foot">
+            <span class="story-coach">COACHED BY <span class="em">R. VARMA</span></span>
+            <a href="#" class="story-link" data-hover>FULL CASE →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card reveal">
+        <div class="story-imgs">
+          <div class="img"><img src="https://picsum.photos/seed/member-meera-before-handstand/400/400" alt=""><span class="label">BEFORE · WK 0</span></div>
+          <div class="img"><img src="https://picsum.photos/seed/member-meera-after-handstand/400/400" alt=""><span class="label right">AFTER · WK 24</span></div>
+          <div class="duration">24 WEEKS · BASE → SKILL</div>
+        </div>
+        <div class="story-body">
+          <div class="story-head">
+            <div class="story-name">MEERA S.<span class="age">31</span></div>
+            <div class="story-program">BASE → SKILL<span class="em">ANIKA RAO</span></div>
+          </div>
+          <div class="story-metrics">
+            <div class="story-metric"><span class="k">HANDSTAND</span><span class="v"><span class="accent">0 → 60</span><span class="unit"> SEC</span></span></div>
+            <div class="story-metric"><span class="k">PULL-UPS</span><span class="v">2 → 14<span class="unit"> REPS</span></span></div>
+            <div class="story-metric"><span class="k">CHRONIC PAIN</span><span class="v">RESOLVED<span class="unit"></span></span></div>
+          </div>
+          <p class="story-quote">I'd been told for years that my shoulders would never let me invert. Turns out my shoulders just needed twelve weeks of patient, coached wall work. I held a sixty-second freestanding handstand on my birthday.</p>
+          <div class="story-foot">
+            <span class="story-coach">COACHED BY <span class="em">A. RAO</span></span>
+            <a href="#" class="story-link" data-hover>FULL CASE →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="story-card reveal">
+        <div class="story-imgs">
+          <div class="img"><img src="https://picsum.photos/seed/member-vikram-before-fat-loss/400/400" alt=""><span class="label">BEFORE · WK 0</span></div>
+          <div class="img"><img src="https://picsum.photos/seed/member-vikram-after-fat-loss/400/400" alt=""><span class="label right">AFTER · WK 12</span></div>
+          <div class="duration">12 WEEKS · BURN</div>
+        </div>
+        <div class="story-body">
+          <div class="story-head">
+            <div class="story-name">VIKRAM R.<span class="age">38</span></div>
+            <div class="story-program">BURN<span class="em">LENA OKAFOR</span></div>
+          </div>
+          <div class="story-metrics">
+            <div class="story-metric"><span class="k">WEIGHT</span><span class="v"><span class="accent">-14</span><span class="unit"> KG</span></span></div>
+            <div class="story-metric"><span class="k">BODY FAT</span><span class="v">28→14<span class="unit"> %</span></span></div>
+            <div class="story-metric"><span class="k">PUSH-UPS</span><span class="v">8 → 60<span class="unit"> REPS</span></span></div>
+          </div>
+          <p class="story-quote">Twelve weeks. I lost a person and a half of fat and gained a backbone I didn't know was in there. My kids got a different father. My wife got a different husband. I got myself back.</p>
+          <div class="story-foot">
+            <span class="story-coach">COACHED BY <span class="em">L. OKAFOR</span></span>
+            <a href="#" class="story-link" data-hover>FULL CASE →</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule" id="schedule">
+  <div class="sched-wrap">
+    <div class="section-head reveal">
+      <div class="section-head-left">
+        <div class="section-num">05 / WEEKLY TRAINING</div>
+        <h2 class="section-title h-section">THE <span class="accent">WEEK.</span><br>EVERY WEEK.</h2>
+      </div>
+      <div class="section-meta">
+        <div><span class="key">CLASSES / WEEK</span> <span class="div">/</span> 42 SESSIONS</div>
+        <div><span class="key">OPEN FLOOR</span> <span class="div">/</span> 06:00 — 21:00</div>
+        <div><span class="key">FORMAT</span> <span class="div">/</span> 4:1 SEMI-PRIVATE</div>
+        <div><span class="key">DROP-IN</span> <span class="div">/</span> MEMBERS ONLY</div>
+      </div>
+    </div>
+
+    <div class="sched-table reveal">
+      <div class="sched-head">
+        <div class="cell">TIME</div>
+        <div class="cell today">MON<span class="date">14 OCT</span></div>
+        <div class="cell">TUE<span class="date">15 OCT</span></div>
+        <div class="cell">WED<span class="date">16 OCT</span></div>
+        <div class="cell">THU<span class="date">17 OCT</span></div>
+        <div class="cell">FRI<span class="date">18 OCT</span></div>
+        <div class="cell">SAT<span class="date">19 OCT</span></div>
+        <div class="cell">SUN<span class="date">20 OCT</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">06:30<span class="ampm">EARLY</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">OPEN FLOOR</span><span class="meta">COACH ON CALL</span></div>
+        <div class="sched-cell empty"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">08:00<span class="ampm">AM</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">SKILL LAB</span><span class="meta">A.RAO · 3:1</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">SKILL LAB</span><span class="meta">K.MENDES · 3:1</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · B</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">OPEN FLOOR</span><span class="meta">COACH ON CALL</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">12:00<span class="ampm">LUNCH</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · B</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · B</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell"><span class="class">MOBILITY LAB</span><span class="meta">A.SINGH · 8:1</span></div>
+        <div class="sched-cell empty"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">17:30<span class="ampm">PM</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">SKILL LAB</span><span class="meta">K.MENDES · 3:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">SKILL LAB</span><span class="meta">A.RAO · 3:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · A</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">OPEN FLOOR</span><span class="meta">COACH ON CALL</span></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">19:00<span class="ampm">EVE</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">PULL LAB</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">PULL LAB</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">BURN</span><span class="meta">L.OKAFOR · 6:1</span></div>
+        <div class="sched-cell"><span class="class">MOBILITY LAB</span><span class="meta">A.SINGH · 8:1</span></div>
+        <div class="sched-cell empty"></div>
+      </div>
+
+      <div class="sched-row">
+        <div class="time">20:30<span class="ampm">LATE</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · B</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">BASE</span><span class="meta">D.PATEL · 4:1</span></div>
+        <div class="sched-cell hot"><span class="class">MASS · B</span><span class="meta">R.VARMA · 4:1</span></div>
+        <div class="sched-cell"><span class="class">OPEN FLOOR</span><span class="meta">COACH ON CALL</span></div>
+        <div class="sched-cell empty"></div>
+        <div class="sched-cell empty"></div>
+      </div>
+    </div>
+
+    <div class="sched-legend">
+      <span class="item"><span class="swatch hot"></span>MASS / BURN — HIGH INTENSITY</span>
+      <span class="item"><span class="swatch"></span>BASE / SKILL / PULL LAB — TECHNICAL</span>
+      <span class="item"><span class="swatch" style="background:var(--bg-3)"></span>OPEN FLOOR — MEMBERS ONLY</span>
+      <span style="margin-left:auto;color:var(--accent)">▸ UPDATED 14 OCT · 06:02</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-wrap">
+    <div class="booking-inner">
+      <div class="booking-left reveal">
+        <div class="num">06 / ENROLL</div>
+        <h2 class="booking-title">BOOK YOUR<br><span class="stroke">TRIAL</span> CLASS.</h2>
+        <p class="booking-sub">
+          One session. Ninety minutes. A real workout on the bar — not a sales tour. You'll train with a coach, hit the floor with the roster, and learn where your pull-up actually stands. If we're not a fit, we'll tell you. If you're not a fit, we'll tell you that too.
+        </p>
+        <div class="booking-steps">
+          <div class="booking-step">
+            <span class="k">STEP 01</span>
+            <span class="v">PICK A PROGRAM &amp; TIME</span>
+          </div>
+          <div class="booking-step">
+            <span class="k">STEP 02</span>
+            <span class="v">SHOW UP 10 MIN EARLY</span>
+          </div>
+          <div class="booking-step">
+            <span class="k">STEP 03</span>
+            <span class="v">TRAIN. THEN DECIDE.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="booking-right reveal">
+        <h3>RESERVE A SPOT</h3>
+        <div class="sub">TRIAL CLASS · ₹500 · 90 MIN</div>
+        <form class="booking-form" onsubmit="event.preventDefault();alert('Spot reserved. Check your email.')">
+          <div class="form-row">
+            <label>FULL NAME</label>
+            <input type="text" placeholder="Last, First" required>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label>EMAIL</label>
+              <input type="email" placeholder="you@domain.com" required>
+            </div>
+            <div class="form-row">
+              <label>PHONE / WHATSAPP</label>
+              <input type="tel" placeholder="+91 98XXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <label>PROGRAM OF INTEREST</label>
+            <select>
+              <option>BASE — FOUNDATIONS (0—3 PULL-UPS)</option>
+              <option>MASS — BODYWEIGHT HYPERTROPHY</option>
+              <option>BURN — CALISTHENICS FAT LOSS</option>
+              <option>SKILL — HANDSTAND / LEVER / PLANCHE</option>
+              <option>NOT SURE — RECOMMEND FOR ME</option>
+            </select>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label>PREFERRED DAY</label>
+              <select>
+                <option>MON</option><option>TUE</option><option>WED</option>
+                <option>THU</option><option>FRI</option><option>SAT</option><option>SUN</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>PREFERRED TIME</label>
+              <select>
+                <option>06:30 — EARLY</option>
+                <option>08:00 — AM</option>
+                <option>12:00 — LUNCH</option>
+                <option>17:30 — PM</option>
+                <option>19:00 — EVE</option>
+                <option>20:30 — LATE</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="booking-submit" data-hover>
+            <span>RESERVE MY TRIAL</span>
+            <span>→</span>
+          </button>
+          <div class="booking-foot">
+            <span>● 24 HR CANCEL POLICY</span>
+            <span>WAIVER ON ARRIVAL</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="visit">
+  <div class="footer-wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="mark">
+          <svg class="gorilla"><use href="#gorilla"/></svg>
+          <span>RAW STRENGTH<span class="slash">/</span></span>
+        </div>
+        <p class="desc">A calisthenics cult on the open floor. Coach-led, member-owned, built for the athlete who would rather skip lunch than skip a session. Bodyweight only. No machines. No mirrors. Just the bar and you.</p>
+        <div class="footer-newsletter">
+          <label>JOIN THE ROSTER — WEEKLY TRAINING NOTES</label>
+          <div class="footer-newsletter-input">
+            <input type="email" placeholder="you@domain.com">
+            <button data-hover>SUBSCRIBE</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>VISIT</h4>
+        <ul>
+          <li><span class="k">ADDRESS</span><!-- REPLACE WITH YOUR ACTUAL ADDRESS FROM GOOGLE MAPS --><a href="https://maps.app.goo.gl/HvzVGrDUXkvUgjcWA" target="_blank" rel="noopener"><span class="em">View on Google Maps →</span></a></li>
+          <li><span class="k">HOURS</span>MON — FRI · 06:00 — 21:00<br>SAT — SUN · 07:00 — 14:00</li>
+          <li><span class="k">FLOOR</span>4,800 SQ.FT · 14 PULL-UP STATIONS<br>8 PARALLETTES · 6 RING STATIONS</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>CONTACT</h4>
+        <ul>
+          <li><a href="https://instagram.com/rawstrength_calisthenics" target="_blank" rel="noopener"><span class="k">INSTAGRAM</span><span class="em">@rawstrength_calisthenics</span></a></li>
+          <li><span class="k">FOLLOWERS</span>2,743 · 1 FOLLOWING</li>
+          <li><a href="https://maps.app.goo.gl/HvzVGrDUXkvUgjcWA" target="_blank" rel="noopener"><span class="k">GOOGLE MAPS</span><span class="em">Raw Strength Calisthenics →</span></a></li>
+          <li><a href="tel:+919800000000"><span class="k">PHONE / WHATSAPP</span><span class="em">+91 98XXX XXXXX</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>NAVIGATE</h4>
+        <ul>
+          <li><a href="#ethos" data-hover>ETHOS</a></li>
+          <li><a href="#curriculum" data-hover>PROGRAMS — MASS / BURN / BASE / SKILL</a></li>
+          <li><a href="#coaches" data-hover>COACHING ROSTER</a></li>
+          <li><a href="#stories" data-hover>MEMBER STORIES</a></li>
+          <li><a href="#schedule" data-hover>WEEKLY SCHEDULE</a></li>
+          <li><a href="#booking" data-hover>BOOK TRIAL CLASS</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-mark-big">
+      <svg class="gorilla"><use href="#gorilla"/></svg>
+      RAW STRENGTH
+    </div>
+
+    <div class="footer-bottom">
+      <div>© MMXXV RAW STRENGTH CALISTHENICS · ALL RIGHTS RESERVED · @rawstrength_calisthenics</div>
+      <div class="links">
+        <a href="#" data-hover>PRIVACY</a>
+        <a href="#" data-hover>TERMS</a>
+        <a href="#" data-hover>WAIVER</a>
+        <a href="#" data-hover>CAREERS</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Lenis smooth scroll
+const lenis = new Lenis({ duration: 1.1, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+requestAnimationFrame(raf);
+
+// GSAP ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+lenis.on('scroll', ScrollTrigger.update);
+
+// Custom cursor
+const cursor = document.querySelector('.cursor');
+const ring = document.querySelector('.cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+window.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+(function tick(){
+  rx += (mx - rx) * 0.18;
+  ry += (my - ry) * 0.18;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a, button, [data-hover], input, select').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('is-hover'); ring.style.borderColor = 'var(--accent)'; });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('is-hover'); ring.style.borderColor = ''; });
+});
+
+// Scroll reveal
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Hero entrance
+gsap.from('.hero-tag', { y: 20, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.2 });
+gsap.from('.hero-title .line', { y: 80, opacity: 0, duration: 1.2, stagger: 0.12, ease: 'power4.out', delay: 0.35 });
+gsap.from('.hero-sub', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.85 });
+gsap.from('.hero-actions', { y: 20, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 1.05 });
+gsap.from('.hero-strip', { y: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 1.2 });
+gsap.from('.hero-meta-left, .hero-meta-right, .hero-mark', { opacity: 0, duration: 1, ease: 'power2.out', delay: 0.4, stagger: 0.1 });
+
+// Progress bar
+const pb = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  pb.style.width = pct + '%';
+}, { passive: true });
+
+// Smooth anchor scroll via Lenis
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -60, duration: 1.4 });
+    }
+  });
+});
+</script>
+</body>
+</html>
